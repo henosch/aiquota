@@ -1,0 +1,2 @@
+#!/bin/sh
+echo '{"provider":"openai-codex","plan":"Plus","windows":[{"label":"Session","used_percent":37.0,"resets_at":"2026-12-26T21:00:00+01:00"}],"details":[]}'

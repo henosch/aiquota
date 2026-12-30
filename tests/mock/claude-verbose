@@ -1,0 +1,2 @@
+#!/bin/sh
+printf '[{"type":"system"},{"type":"assistant"},'; "$(dirname "$0")/claude"; printf ']\n'

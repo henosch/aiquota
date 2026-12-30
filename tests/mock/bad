@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "kaputt" >&2; exit 3

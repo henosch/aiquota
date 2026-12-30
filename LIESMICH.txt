@@ -1,0 +1,40 @@
+aiquota - Verbrauch und Reset-Zeiten von Claude, ChatGPT, Gemini, Hermes und Kimi
+
+Private macOS-App (Apple Silicon, macOS 12 oder neuer):
+
+    make mac-app
+    open build/AIQuota.app
+
+Die App ist lokal ad hoc signiert, nicht notarisiert und nicht im App Store.
+Die App nutzt vorhandene CLI-Logins und liest die aiquota.conf aus ihrem
+Paket (Contents/Resources/aiquota.conf). Das Zahnrad zeigt sie im Finder.
+Zum Ändern die aiquota.conf im Projekt bearbeiten, mit make mac-app neu
+bauen und die installierte App ersetzen. Direktes Bearbeiten im App-Paket
+macht die Signatur ungültig.
+Wenn eine CLI nicht gefunden wird, ihren absoluten Pfad unter command eintragen.
+App-Tests ohne echte Konten: make test-app
+
+Mac (Apple Silicon), im Terminal in diesem Ordner:
+
+    xattr -d com.apple.quarantine aiquota-mac     (hebt die Download-Sperre auf;
+                                                   Meldung "No such xattr" ist ok)
+    ./aiquota-mac
+
+Oder selbst bauen (auch fuer Intel-Macs; braucht "xcode-select --install"):
+
+    make
+    ./aiquota
+
+Die Ausgabe ist immer farbig. Ohne Farben, z.B. fuer Dateien:  ./aiquota -n
+
+Linux ARM64:  ./aiquota-arm64
+
+Die CLIs muessen auf demselben Geraet installiert und angemeldet sein:
+
+    claude    einmal starten und anmelden
+    codex     codex login
+    agy       ab Version 1.5.22: agy update, dann agy login
+    hermes    hermes auth
+    kimi      kimi login   (getestet mit Kimi Code CLI 0.29.1)
+
+Nicht genutzte Dienste in aiquota.conf auf "enabled = no" setzen.

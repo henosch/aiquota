@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+# Kimi 0.29: kein --json, Startmeldung als Text, andere Feldnamen
+import http.server,json,os,sys,signal
+if '--json' in sys.argv: sys.exit("error: unknown option '--json'")
+assert sys.argv[1:]==['web','--no-open']
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(s,*a): pass
+    def do_GET(s):
+        ok=s.headers.get('Authorization')=='Bearer tok_A-1' and s.path=='/api/v1/oauth/usage'
+        d={"kind":"ok","summary":{"label":"Weekly limit","used":45,"limit":200,"reset_hint":"resets in 2d 3h"},"limits":[{"label":"5h limit","used":100,"limit":100,"reset_hint":"resets in 1h 5m"}],"extra_usage":{"balance_cents":500,"total_cents":1000,"monthly_charge_limit_enabled":False,"monthly_charge_limit_cents":0,"monthly_used_cents":0,"currency":"CNY"}}
+        s.send_response(200 if ok else 401);s.end_headers();s.wfile.write(json.dumps({"code":0,"data":d} if ok else {"msg":"unauthorized"}).encode())
+srv=http.server.HTTPServer(('127.0.0.1',0),H)
+signal.signal(signal.SIGTERM,lambda *a: os._exit(0))
+print("\n  Kimi server ready\n\n  Local:    http://127.0.0.1:%d/#token=tok_A-1\n  Token:    tok_A-1\n"%srv.server_port,flush=True)
+srv.serve_forever()

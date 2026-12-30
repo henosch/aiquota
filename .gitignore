@@ -1,0 +1,12 @@
+# Bauergebnisse
+/aiquota
+/aiquota-mac
+/aiquota-arm64
+/build/
+
+# System und Python
+.DS_Store
+__pycache__/
+
+# Private Arbeitsnotizen
+/CLAUDE.md
